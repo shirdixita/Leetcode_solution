@@ -1,0 +1,27 @@
+class Solution {
+public:
+    int thirdMax(vector<int>& nums) {
+        int n=nums.size();
+        long long max=nums[0];
+        long long second=LLONG_MIN;
+        long long third=LLONG_MIN;
+        for(int i=0;i<n;i++){
+            if(nums[i]>max){
+                third=second;
+                second=max;
+                max=nums[i];
+                }
+            else if(nums[i]<max&&nums[i]>second){
+                third=second;
+                second=nums[i];
+            }
+            else if(nums[i]<second&&nums[i]>third){
+                third=nums[i];
+            }       
+        }
+        if(third==LLONG_MIN){
+            return max;
+        }
+        return third;
+    }
+};
